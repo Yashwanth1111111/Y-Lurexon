@@ -1,12 +1,14 @@
 # Y-Lurexon
 
-[Open the public watch shop](https://y-lurexon-archive.coralpika262144.chatgpt.site/) · [Catalog and photo sources](Documentation/Catalog.md)
+[Live full-stack shop](https://y-lurexon.onrender.com/) · [Swagger UI](https://y-lurexon.onrender.com/swagger-ui/index.html) · [Guest-only demo](https://y-lurexon-archive.coralpika262144.chatgpt.site/) · [Catalog and photo sources](Documentation/Catalog.md)
 
 A portfolio project by [Yashwanth1111111](https://github.com/Yashwanth1111111). Explore 36 watches across six categories, read their histories, filter by brand and price, save favourites and place a simulated order. Prices are examples in INR. Historical dates mark milestones in a watch family or brand.
 
 ## Two ways to run
 
 The public React demo uses the browser for guest wishlists, bags and orders. Try searching for SSC911, opening its history, adding it to your bag and checking out. No payment or delivery takes place.
+
+The free Render instance may need time to wake up after inactivity. Render currently tracks the feature/ylurexon-store branch. Switch the deployment branch after merging. Neon hosts the PostgreSQL database.
 
 The full application serves the same React build from Spring Boot. Sign in **before** adding products for database persistence. Guest data stays separate. Registered users have an account order history. Administrators can create, edit and retire listings, assign categories, change stock and advance orders from Placed to Shipped to Delivered.
 
