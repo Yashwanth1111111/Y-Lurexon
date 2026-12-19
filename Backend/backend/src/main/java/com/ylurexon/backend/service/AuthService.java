@@ -61,7 +61,7 @@ public class AuthService {
 
         return userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new RuntimeException(
+                        new org.springframework.security.authentication.BadCredentialsException(
                                 "Invalid email or password"
                         )
                 );
@@ -91,7 +91,7 @@ public class AuthService {
         );
 
         if (!passwordMatches) {
-            throw new RuntimeException(
+            throw new org.springframework.security.authentication.BadCredentialsException(
                     "Invalid email or password"
             );
         }

@@ -49,6 +49,9 @@ public class SecurityConfig {
                 // Authorization rules
                 .authorizeHttpRequests(auth -> auth
 
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/", "/index.html", "/assets/**", "/images/**", "/hero.jpg", "/api/store/products", "/health").permitAll()
+                        .requestMatchers("/api/store/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/store/**", "/api/v1/favorites/**").authenticated()
                         // PUBLIC ENDPOINTS
                         .requestMatchers(
                                 "/api/v1/auth/register",
@@ -59,9 +62,10 @@ public class SecurityConfig {
                         ).permitAll()
 
                         // EVERYTHING ELSE REQUIRES LOGIN
-                        .anyRequest().authenticated()
+                        .anyRequest().hasRole("ADMIN")
                 )
 
+                .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> res.setStatus(401)))
                 // JWT filter
                 .addFilterBefore(
                         jwtAuthenticationFilter,
