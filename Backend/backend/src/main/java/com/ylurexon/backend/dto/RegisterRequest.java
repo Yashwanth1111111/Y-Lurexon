@@ -11,14 +11,14 @@ import lombok.Setter;
 @Setter
 
 public class RegisterRequest {
-    @NotEmpty(message = "Name is Required")
+    @Size(max=100) @NotBlank(message = "Name is Required")
     private String name;
     @NotBlank(message = "Email is required")
     @Email(message = "Please provide a valid Email")
     private String email;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 8,message = "Password must contain at least * Character")
+    @Size(min = 8,max=72,message = "Password must contain 8 to 72 characters")
     private String password;
 
     public String getPassword() {

@@ -83,6 +83,10 @@ public class GlobalExceptionHandler {
                 .body(error);
     }
 
+    @ExceptionHandler(org.springframework.security.authentication.BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> badLogin(){return ResponseEntity.status(401).body(new ErrorResponse(401,"Invalid email or password"));}
+    @ExceptionHandler({IllegalArgumentException.class, org.springframework.http.converter.HttpMessageNotReadableException.class, org.springframework.dao.DataIntegrityViolationException.class})
+    public ResponseEntity<ErrorResponse> invalid(){return ResponseEntity.badRequest().body(new ErrorResponse(400,"Check your selections, quantities and availability."));}
     // 500 - UNEXPECTED ERROR
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneralException(
