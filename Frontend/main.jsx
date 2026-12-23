@@ -490,9 +490,9 @@ function App() {
         <section>
           <small>CURATED TIMEPIECES</small>
           <h1>
-            Time, well <i>chosen.</i>
+            Discover Timeless <i>Elegance</i>
           </h1>
-          <p>Explore the watches and the stories behind them.</p>
+          <p>Explore our collection of premium watches designed for every occasion.</p>
           {link}
         </section>
       )}
